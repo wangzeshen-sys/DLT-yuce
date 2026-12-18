@@ -30,7 +30,7 @@
 
 
 
-"""随机号码生成：01-35 之间，每组至少 5 个，组内不重复"""
+"""大乐透娱乐号码生成：随机生成符合标准格式的号码"""
 
 import datetime
 import random
@@ -57,7 +57,7 @@ def gen_numbers(count=5, min_num=1, max_num=35, rng=None):
     return [f"{n:02d}" for n in sorted(nums)]                # 补零 + 从小到大
 
 
-def gen_ticket(front_count=5, back_count=2, seed=None):
+def gen_ticket(seed=None):
     """生成一注完整号码：前区 01-35 取 5 个 + 后区 01-12 取 2 个，各自组内不重复。
 
     参数:
@@ -69,8 +69,8 @@ def gen_ticket(front_count=5, back_count=2, seed=None):
     """
     rng = random.Random(seed)
     return {
-        "front": gen_numbers(count=front_count, min_num=1, max_num=35, rng=rng),
-        "back": gen_numbers(count=back_count, min_num=1, max_num=12, rng=rng),
+        "front": gen_numbers(count=5, min_num=1, max_num=35, rng=rng),
+        "back": gen_numbers(count=2, min_num=1, max_num=12, rng=rng),
     }
 
 
@@ -98,7 +98,7 @@ def gen_daily_tickets(n=5, date=None, by_draw=True):
 
     种子 = 归期日期(YYYYMMDD) * 100 + 序号：
       - 同一周期内重复运行 -> n 注号码完全一致（可复现，"本期幸运号"可分享）
-      - 各注种子不同        -> 注与注之间号码不重复
+      - 各注使用不同种子     -> 提高重复的随机独立性，但仍可能有重复组合
       - 跨期               -> 归期日期变化，号码自动更新
 
     参数:
